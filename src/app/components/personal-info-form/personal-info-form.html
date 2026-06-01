@@ -1,0 +1,225 @@
+<div class="form-container">
+  <h2>Personal Information</h2>
+  <p class="form-description">Enter your basic information that will appear on your portfolio.</p>
+
+  <form (ngSubmit)="onSubmit()" class="personal-info-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input 
+          type="text" 
+          id="name"
+          [value]="personalInfo().name"
+          (input)="updateField('name', $any($event.target).value)"
+          placeholder="e.g., John Doe"
+          required
+          [class.error]="hasFieldError('name')">
+        @if (hasFieldError('name')) {
+          <span class="error-message">{{ getFieldError('name') }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="title">Professional Title *</label>
+        <input 
+          type="text" 
+          id="title"
+          [value]="personalInfo().title"
+          (input)="updateField('title', $any($event.target).value)"
+          placeholder="e.g., Frontend Developer"
+          required
+          [class.error]="hasFieldError('title')">
+        @if (hasFieldError('title')) {
+          <span class="error-message">{{ getFieldError('title') }}</span>
+        }
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input 
+          type="email" 
+          id="email"
+          [value]="personalInfo().email"
+          (input)="updateField('email', $any($event.target).value)"
+          placeholder="john@example.com"
+          required
+          [class.error]="hasFieldError('email')">
+        @if (hasFieldError('email')) {
+          <span class="error-message">{{ getFieldError('email') }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <div class="phone-input-group">
+          <select 
+            class="country-code-select"
+            [value]="getCountryCode()"
+            (change)="updateCountryCode($any($event.target).value)">
+            @for (country of getCountries(); track country.code) {
+              <option [value]="country.dialCode">{{ country.code }} {{ country.dialCode }}</option>
+            }
+          </select>
+          <input 
+            type="tel" 
+            id="phone"
+            class="phone-number-input"
+            [value]="getPhoneNumber()"
+            (input)="updatePhoneNumber($any($event.target).value)"
+            placeholder="123-456-7890">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="location">Location</label>
+      <input 
+        type="text" 
+        id="location"
+        [value]="personalInfo().location"
+        (input)="updateField('location', $any($event.target).value)"
+        placeholder="City, State/Country">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="linkedin">LinkedIn Profile</label>
+        <input 
+          type="url" 
+          id="linkedin"
+          [value]="personalInfo().linkedin || ''"
+          (input)="updateField('linkedin', $any($event.target).value)"
+          placeholder="https://linkedin.com/in/username">
+      </div>
+
+      <div class="form-group">
+        <label for="github">GitHub Profile</label>
+        <input 
+          type="url" 
+          id="github"
+          [value]="personalInfo().github || ''"
+          (input)="updateField('github', $any($event.target).value)"
+          placeholder="https://github.com/username">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="website">Personal Website</label>
+      <input 
+        type="url" 
+        id="website"
+        [value]="personalInfo().website || ''"
+        (input)="updateField('website', $any($event.target).value)"
+        placeholder="https://yourwebsite.com">
+    </div>
+
+    <!-- Social Media Links Section -->
+    <div class="social-links-section">
+      <h3>Social Media Links</h3>
+      <p class="section-description">Add your social media profiles to showcase your online presence.</p>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="twitter">Twitter</label>
+          <input 
+            type="url" 
+            id="twitter"
+            [value]="personalInfo().socialLinks?.twitter || ''"
+            (input)="updateSocialLink('twitter', $any($event.target).value)"
+            placeholder="https://twitter.com/username"
+            [class.error]="hasFieldError('twitter')">
+          @if (hasFieldError('twitter')) {
+            <span class="error-message">{{ getFieldError('twitter') }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="instagram">Instagram</label>
+          <input 
+            type="url" 
+            id="instagram"
+            [value]="personalInfo().socialLinks?.instagram || ''"
+            (input)="updateSocialLink('instagram', $any($event.target).value)"
+            placeholder="https://instagram.com/username">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="behance">Behance</label>
+          <input 
+            type="url" 
+            id="behance"
+            [value]="personalInfo().socialLinks?.behance || ''"
+            (input)="updateSocialLink('behance', $any($event.target).value)"
+            placeholder="https://behance.net/username">
+        </div>
+
+        <div class="form-group">
+          <label for="dribbble">Dribbble</label>
+          <input 
+            type="url" 
+            id="dribbble"
+            [value]="personalInfo().socialLinks?.dribbble || ''"
+            (input)="updateSocialLink('dribbble', $any($event.target).value)"
+            placeholder="https://dribbble.com/username">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="medium">Medium</label>
+          <input 
+            type="url" 
+            id="medium"
+            [value]="personalInfo().socialLinks?.medium || ''"
+            (input)="updateSocialLink('medium', $any($event.target).value)"
+            placeholder="https://medium.com/@username">
+        </div>
+
+        <div class="form-group">
+          <label for="stackoverflow">Stack Overflow</label>
+          <input 
+            type="url" 
+            id="stackoverflow"
+            [value]="personalInfo().socialLinks?.stackoverflow || ''"
+            (input)="updateSocialLink('stackoverflow', $any($event.target).value)"
+            placeholder="https://stackoverflow.com/users/username">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="summary">Professional Summary *</label>
+      <textarea 
+        id="summary"
+        [value]="personalInfo().summary"
+        (input)="updateField('summary', $any($event.target).value)"
+        placeholder="Brief description of your professional background, skills, and career objectives..."
+        rows="4"
+        required
+        [class.error]="hasFieldError('summary')"></textarea>
+      @if (hasFieldError('summary')) {
+        <span class="error-message">{{ getFieldError('summary') }}</span>
+      } @else {
+        <small class="field-help">This will be the first thing visitors read about you. Make it compelling!</small>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button 
+        type="submit" 
+        class="save-btn"
+        [disabled]="isSubmitting()">
+        @if (isSubmitting()) {
+          <span class="loading-spinner"></span>
+          Saving...
+        } @else {
+          💾 Save Changes
+        }
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,148 @@
+<div class="form-container">
+  <h2>Education</h2>
+  <p class="form-description">Add your educational background, degrees, and academic achievements.</p>
+
+  <div class="education-list">
+    @if (education().length === 0) {
+      <div class="empty-state">
+        <p>No education entries added yet. Click "Add Education" to get started!</p>
+      </div>
+    } @else {
+      @for (edu of education(); track edu.id; let i = $index) {
+        <div class="education-card">
+          <div class="education-header">
+            <div>
+              <h4>{{ edu.degree }} in {{ edu.field }}</h4>
+              <h5>{{ edu.institution }}</h5>
+              <p class="dates">{{ edu.startDate }} - {{ edu.endDate || 'Present' }}</p>
+              @if (edu.gpa) {
+                <p class="gpa">GPA: {{ edu.gpa }}</p>
+              }
+            </div>
+            <div class="education-actions">
+              <button (click)="editEducation(i)" class="edit-btn">✏️ Edit</button>
+              <button (click)="deleteEducation(i)" class="delete-btn">🗑️ Delete</button>
+            </div>
+          </div>
+          @if (edu.honors && edu.honors.length > 0) {
+            <div class="honors">
+              <strong>Honors & Awards:</strong>
+              <ul>
+                @for (honor of edu.honors; track $index) {
+                  <li>{{ honor }}</li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      }
+    }
+  </div>
+
+  @if (!isEditing()) {
+    <button (click)="addEducation()" class="add-btn">
+      ➕ Add Education
+    </button>
+  }
+
+  @if (isEditing()) {
+    <div class="edit-form">
+      <h3>{{ editingIndex() === -1 ? 'Add New Education' : 'Edit Education' }}</h3>
+      
+      <form (ngSubmit)="saveEducation()" class="education-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="institution">Institution *</label>
+            <input 
+              type="text" 
+              id="institution"
+              [value]="currentEducation().institution"
+              (input)="updateField('institution', $any($event.target).value)"
+              placeholder="e.g., University of Technology"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="degree">Degree *</label>
+            <input 
+              type="text" 
+              id="degree"
+              [value]="currentEducation().degree"
+              (input)="updateField('degree', $any($event.target).value)"
+              placeholder="e.g., Bachelor of Science"
+              required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="field">Field of Study *</label>
+          <input 
+            type="text" 
+            id="field"
+            [value]="currentEducation().field"
+            (input)="updateField('field', $any($event.target).value)"
+            placeholder="e.g., Computer Science"
+            required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="startDate">Start Date *</label>
+            <input 
+              type="date" 
+              id="startDate"
+              [value]="currentEducation().startDate"
+              (input)="updateField('startDate', $any($event.target).value)"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="endDate">End Date</label>
+            <input 
+              type="date" 
+              id="endDate"
+              [value]="currentEducation().endDate"
+              (input)="updateField('endDate', $any($event.target).value)">
+            <small class="field-help">Leave empty if currently enrolled</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="gpa">GPA (Optional)</label>
+          <input 
+            type="text" 
+            id="gpa"
+            [value]="currentEducation().gpa"
+            (input)="updateField('gpa', $any($event.target).value)"
+            placeholder="e.g., 3.8/4.0">
+        </div>
+
+        <div class="form-group">
+          <label>Honors & Awards</label>
+          @for (honor of currentEducation().honors || []; track $index; let i = $index) {
+            <div class="honor-input">
+              <input 
+                type="text" 
+                [value]="honor"
+                (input)="updateHonor(i, $any($event.target).value)"
+                placeholder="e.g., Dean's List, Magna Cum Laude">
+              <button type="button" (click)="removeHonor(i)" class="remove-btn">❌</button>
+            </div>
+          }
+          <button type="button" (click)="addHonor()" class="add-honor-btn">
+            ➕ Add Honor/Award
+          </button>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" (click)="cancelEdit()" class="cancel-btn">
+            Cancel
+          </button>
+          <button type="submit" class="save-btn">
+            💾 Save Education
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+</div>

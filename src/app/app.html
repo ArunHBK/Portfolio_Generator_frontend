@@ -1,0 +1,42 @@
+@if (showPortfolioEditor()) {
+  <div class="app-container">
+    <header class="app-header compact">
+      <div class="header-content">
+        <div class="header-left">
+          <h1>{{ title() }}</h1>
+          <div class="completion-badge" *ngIf="!showPreview()">
+            <span class="completion-text">{{ getCompletionPercentage() }}%</span>
+            <div class="completion-ring">
+              <div class="completion-fill" [style.--completion]="getCompletionPercentage() + '%'"></div>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button 
+            class="toggle-button"
+            (click)="toggleView()"
+            [class.active]="showPreview()">
+            <span class="toggle-icon">{{ showPreview() ? '✏️' : '' }}</span>
+            {{ showPreview() ? 'Edit Mode' : 'Preview Mode' }}
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      @if (!showPreview()) {
+        <app-portfolio-editor></app-portfolio-editor>
+      } @else {
+        <app-portfolio-preview></app-portfolio-preview>
+      }
+    </main>
+
+    <!-- Global Notifications -->
+    <app-notification-toast></app-notification-toast>
+  </div>
+} @else {
+  <!-- Router outlet for authentication and other routes -->
+  <router-outlet></router-outlet>
+  <!-- Global Notifications -->
+  <app-notification-toast></app-notification-toast>
+}

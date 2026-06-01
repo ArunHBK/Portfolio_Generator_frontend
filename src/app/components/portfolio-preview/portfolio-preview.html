@@ -1,0 +1,205 @@
+<div id="portfolio-preview" class="portfolio-container">
+  <!-- Header Section -->
+  <header class="portfolio-header">
+    <div class="header-content">
+      <div class="profile-section">
+        @if (portfolio().personalInfo.profileImage) {
+          <img [src]="portfolio().personalInfo.profileImage" alt="Profile" class="profile-image">
+        } @else {
+          <div class="profile-placeholder">
+            <span>{{ portfolio().personalInfo.name.charAt(0) || 'U' }}</span>
+          </div>
+        }
+        
+        <div class="profile-info">
+          <h1 class="name">{{ portfolio().personalInfo.name || 'Your Name' }}</h1>
+          <h2 class="title">{{ portfolio().personalInfo.title || 'Your Professional Title' }}</h2>
+          <p class="location">{{ portfolio().personalInfo.location || 'Your Location' }}</p>
+        </div>
+      </div>
+
+      <div class="contact-section">
+        @if (portfolio().personalInfo.email) {
+          <div class="contact-item">
+            <span class="icon">✉️</span>
+            <a [href]="'mailto:' + portfolio().personalInfo.email">{{ portfolio().personalInfo.email }}</a>
+          </div>
+        }
+        
+        @if (portfolio().personalInfo.phone) {
+          <div class="contact-item">
+            <span class="icon">📞</span>
+            <span>{{ portfolio().personalInfo.phone }}</span>
+          </div>
+        }
+        
+        @if (portfolio().personalInfo.linkedin) {
+          <div class="contact-item">
+            <span class="icon">💼</span>
+            <a [href]="portfolio().personalInfo.linkedin" target="_blank">LinkedIn</a>
+          </div>
+        }
+        
+        @if (portfolio().personalInfo.github) {
+          <div class="contact-item">
+            <span class="icon">🔗</span>
+            <a [href]="portfolio().personalInfo.github" target="_blank">GitHub</a>
+          </div>
+        }
+        
+        @if (portfolio().personalInfo.website) {
+          <div class="contact-item">
+            <span class="icon">🌐</span>
+            <a [href]="portfolio().personalInfo.website" target="_blank">Website</a>
+          </div>
+        }
+      </div>
+    </div>
+  </header>
+
+  <!-- Summary Section -->
+  @if (portfolio().personalInfo.summary) {
+    <section class="summary-section">
+      <h3>About Me</h3>
+      <p>{{ portfolio().personalInfo.summary }}</p>
+    </section>
+  }
+
+  <!-- Experience Section -->
+  @if (portfolio().experiences.length > 0) {
+    <section class="experience-section">
+      <h3>Professional Experience</h3>
+      
+      @for (experience of portfolio().experiences; track experience.id) {
+        <div class="experience-item">
+          <div class="experience-header">
+            <div class="experience-title">
+              <h4>{{ experience.position }}</h4>
+              <h5>{{ experience.company }}</h5>
+            </div>
+            <div class="experience-dates">
+              {{ experience.startDate }} - {{ experience.current ? 'Present' : experience.endDate }}
+            </div>
+          </div>
+          
+          <p class="experience-description">{{ experience.description }}</p>
+          
+          @if (experience.achievements.length > 0) {
+            <ul class="achievements">
+              @for (achievement of experience.achievements; track $index) {
+                <li>{{ achievement }}</li>
+              }
+            </ul>
+          }
+          
+          @if (experience.technologies.length > 0) {
+            <div class="technologies">
+              @for (tech of experience.technologies; track $index) {
+                <span class="tech-tag">{{ tech }}</span>
+              }
+            </div>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  <!-- Projects Section -->
+  @if (portfolio().projects.length > 0) {
+    <section class="projects-section">
+      <h3>Projects</h3>
+      
+      <div class="projects-grid">
+        @for (project of portfolio().projects; track project.id) {
+          <div class="project-card" [class.featured]="project.featured">
+            @if (project.imageUrl) {
+              <img [src]="project.imageUrl" [alt]="project.name" class="project-image">
+            }
+            
+            <div class="project-content">
+              <h4>{{ project.name }}</h4>
+              <p>{{ project.description }}</p>
+              
+              @if (project.technologies.length > 0) {
+                <div class="project-technologies">
+                  @for (tech of project.technologies; track $index) {
+                    <span class="tech-tag">{{ tech }}</span>
+                  }
+                </div>
+              }
+              
+              <div class="project-links">
+                @if (project.liveUrl) {
+                  <a [href]="project.liveUrl" target="_blank" class="project-link">🔗 Live Demo</a>
+                }
+                @if (project.githubUrl) {
+                  <a [href]="project.githubUrl" target="_blank" class="project-link">📁 Source Code</a>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- Skills Section -->
+  @if (portfolio().skills.length > 0) {
+    <section class="skills-section">
+      <h3>Skills</h3>
+      <div class="skills-grid">
+        @for (skill of portfolio().skills; track skill.name) {
+          <div class="skill-item">
+            <span class="skill-name">{{ skill.name }}</span>
+            <div class="skill-level">
+              @for (star of [1,2,3,4,5]; track $index) {
+                <span class="star" [class.filled]="star <= skill.level">⭐</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- Education Section -->
+  @if (portfolio().education.length > 0) {
+    <section class="education-section">
+      <h3>Education</h3>
+      
+      @for (edu of portfolio().education; track edu.id) {
+        <div class="education-item">
+          <div class="education-header">
+            <div class="education-title">
+              <h4>{{ edu.degree }} in {{ edu.field }}</h4>
+              <h5>{{ edu.institution }}</h5>
+            </div>
+            <div class="education-dates">
+              {{ edu.startDate }} - {{ edu.endDate || 'Present' }}
+            </div>
+          </div>
+          
+          @if (edu.gpa) {
+            <p class="gpa">GPA: {{ edu.gpa }}</p>
+          }
+          
+          @if (edu.honors && edu.honors.length > 0) {
+            <ul class="honors">
+              @for (honor of edu.honors; track $index) {
+                <li>{{ honor }}</li>
+              }
+            </ul>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  <!-- Empty State -->
+  @if (portfolio().personalInfo.name === '' && portfolio().experiences.length === 0 && portfolio().projects.length === 0) {
+    <div class="empty-state">
+      <h3>🎯 Start Building Your Portfolio!</h3>
+      <p>Switch to Edit Mode to add your personal information, experience, projects, and more.</p>
+    </div>
+  }
+</div>

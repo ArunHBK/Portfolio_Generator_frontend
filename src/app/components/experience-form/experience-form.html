@@ -1,0 +1,154 @@
+<div class="form-container">
+  <h2>Work Experience</h2>
+  <p class="form-description">Add your professional work experience and achievements.</p>
+
+  <div class="experience-list">
+    @if (experiences().length === 0) {
+      <div class="empty-state">
+        <p>No work experience added yet. Click "Add Experience" to get started!</p>
+      </div>
+    } @else {
+      @for (exp of experiences(); track exp.id; let i = $index) {
+        <div class="experience-card">
+          <div class="experience-header">
+            <div>
+              <h4>{{ exp.position }}</h4>
+              <h5>{{ exp.company }}</h5>
+              <p class="dates">{{ exp.startDate }} - {{ exp.current ? 'Present' : exp.endDate }}</p>
+            </div>
+            <div class="experience-actions">
+              <button (click)="editExperience(i)" class="edit-btn">✏️ Edit</button>
+              <button (click)="deleteExperience(i)" class="delete-btn">🗑️ Delete</button>
+            </div>
+          </div>
+          <p class="description">{{ exp.description }}</p>
+          @if (exp.technologies.length > 0) {
+            <div class="technologies">
+              @for (tech of exp.technologies; track $index) {
+                <span class="tech-tag">{{ tech }}</span>
+              }
+            </div>
+          }
+        </div>
+      }
+    }
+  </div>
+
+  @if (!isEditing()) {
+    <button (click)="addExperience()" class="add-btn">
+      ➕ Add Experience
+    </button>
+  }
+
+  @if (isEditing()) {
+    <div class="edit-form">
+      <h3>{{ editingIndex() === -1 ? 'Add New Experience' : 'Edit Experience' }}</h3>
+      
+      <form (ngSubmit)="saveExperience()" class="experience-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="position">Position Title *</label>
+            <input 
+              type="text" 
+              id="position"
+              [value]="currentExperience().position"
+              (input)="updateField('position', $any($event.target).value)"
+              placeholder="e.g., Frontend Developer"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="company">Company *</label>
+            <input 
+              type="text" 
+              id="company"
+              [value]="currentExperience().company"
+              (input)="updateField('company', $any($event.target).value)"
+              placeholder="e.g., Tech Company Inc."
+              required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="startDate">Start Date *</label>
+            <input 
+              type="date" 
+              id="startDate"
+              [value]="currentExperience().startDate"
+              (input)="updateField('startDate', $any($event.target).value)"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="endDate">End Date</label>
+            <input 
+              type="date" 
+              id="endDate"
+              [value]="currentExperience().endDate"
+              (input)="updateField('endDate', $any($event.target).value)"
+              [disabled]="currentExperience().current">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input 
+              type="checkbox" 
+              [checked]="currentExperience().current"
+              (change)="updateField('current', $any($event.target).checked)">
+            I currently work here
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Job Description *</label>
+          <textarea 
+            id="description"
+            [value]="currentExperience().description"
+            (input)="updateField('description', $any($event.target).value)"
+            placeholder="Describe your role, responsibilities, and key contributions..."
+            rows="3"
+            required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Key Achievements</label>
+          @for (achievement of currentExperience().achievements; track $index; let i = $index) {
+            <div class="achievement-input">
+              <input 
+                type="text" 
+                [value]="achievement"
+                (input)="updateAchievement(i, $any($event.target).value)"
+                placeholder="Describe a key achievement...">
+              <button type="button" (click)="removeAchievement(i)" class="remove-btn">❌</button>
+            </div>
+          }
+          <button type="button" (click)="addAchievement()" class="add-achievement-btn">
+            ➕ Add Achievement
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label for="technologies">Technologies Used</label>
+          <input 
+            type="text" 
+            id="technologies"
+            [value]="currentExperience().technologies.join(', ')"
+            (input)="updateTechnologies($any($event.target).value)"
+            placeholder="React, TypeScript, Node.js (comma-separated)">
+          <small class="field-help">Separate technologies with commas</small>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" (click)="cancelEdit()" class="cancel-btn">
+            Cancel
+          </button>
+          <button type="submit" class="save-btn">
+            💾 Save Experience
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+</div>

@@ -1,0 +1,122 @@
+<div class="editor-container">
+  <div class="editor-sidebar">
+    <h2>Portfolio Editor</h2>
+    
+    <!-- Dashboard Navigation -->
+    <div class="dashboard-nav">
+      <button class="dashboard-btn" (click)="goToDashboard()">
+        <i class="icon">🏠</i>
+        Go to Dashboard
+      </button>
+    </div>
+    
+    <nav class="editor-nav">
+      <button 
+        class="nav-item"
+        [class.active]="activeTab() === 'templates'"
+        (click)="setActiveTab('templates')">
+        <i class="icon">📋</i>
+        Templates
+      </button>
+      
+      <button 
+        class="nav-item"
+        [class.active]="activeTab() === 'personal'"
+        (click)="setActiveTab('personal')">
+        <i class="icon">👤</i>
+        Personal Info
+      </button>
+      
+      <button 
+        class="nav-item"
+        [class.active]="activeTab() === 'experience'"
+        (click)="setActiveTab('experience')">
+        <i class="icon">💼</i>
+        Experience
+      </button>
+      
+      <button 
+        class="nav-item"
+        [class.active]="activeTab() === 'projects'"
+        (click)="setActiveTab('projects')">
+        <i class="icon">🚀</i>
+        Projects
+      </button>
+      
+      <button 
+        class="nav-item"
+        [class.active]="activeTab() === 'skills'"
+        (click)="setActiveTab('skills')">
+        <i class="icon">⚡</i>
+        Skills
+      </button>
+      
+      <button 
+        class="nav-item"
+        [class.active]="activeTab() === 'education'"
+        (click)="setActiveTab('education')">
+        <i class="icon">🎓</i>
+        Education
+      </button>
+      
+      <button 
+        class="nav-item"
+        [class.active]="activeTab() === 'theme'"
+        (click)="setActiveTab('theme')">
+        <i class="icon">🎨</i>
+        Theme
+      </button>
+      
+      <button 
+        class="nav-item"
+        [class.active]="activeTab() === 'share'"
+        (click)="setActiveTab('share')">
+        <i class="icon">📤</i>
+        Share & Export
+      </button>
+    </nav>
+
+    <div class="import-section">
+      <h3>Import Portfolio</h3>
+      <label class="import-btn">
+        📁 Import JSON
+        <input type="file" accept=".json" (change)="importFromJSON($event)" style="display: none;">
+      </label>
+      <button class="reset-btn" (click)="resetPortfolio()">
+        🗑️ Reset Portfolio
+      </button>
+    </div>
+  </div>
+
+  <div class="editor-content">
+    @switch (activeTab()) {
+      @case ('templates') {
+        <app-template-selector></app-template-selector>
+      }
+      @case ('personal') {
+        <app-personal-info-form></app-personal-info-form>
+      }
+      @case ('experience') {
+        <app-experience-form></app-experience-form>
+      }
+      @case ('projects') {
+        <app-projects-form></app-projects-form>
+      }
+      @case ('skills') {
+        <app-skills-form></app-skills-form>
+      }
+      @case ('education') {
+        <app-education-form></app-education-form>
+      }
+      @case ('theme') {
+        <app-theme-customizer></app-theme-customizer>
+      }
+      @case ('share') {
+        <app-sharing-hub></app-sharing-hub>
+      }
+      @default {
+        <app-personal-info-form></app-personal-info-form>
+      }
+    }
+  </div>
+</div>

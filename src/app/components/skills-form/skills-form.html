@@ -1,0 +1,107 @@
+<div class="form-container">
+  <h2>Skills & Expertise</h2>
+  <p class="form-description">Add your technical skills, soft skills, languages, and tools with proficiency levels.</p>
+
+  <!-- Add New Skill -->
+  <div class="add-skill-form">
+    <h3>Add New Skill</h3>
+    <div class="skill-input-row">
+      <div class="form-group">
+        <label for="skillName">Skill Name *</label>
+        <input 
+          type="text" 
+          id="skillName"
+          [value]="newSkill().name"
+          (input)="updateNewSkillField('name', $any($event.target).value)"
+          placeholder="e.g., JavaScript, Communication, Spanish"
+          (keyup.enter)="addSkill()">
+      </div>
+
+      <div class="form-group">
+        <label for="skillCategory">Category</label>
+        <select 
+          id="skillCategory"
+          [value]="newSkill().category"
+          (change)="updateNewSkillField('category', $any($event.target).value)">
+          @for (category of skillCategories; track category) {
+            <option [value]="category">{{ category }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="skillLevel">Proficiency Level</label>
+        <div class="level-selector">
+          @for (level of [1,2,3,4,5]; track level) {
+            <button 
+              type="button"
+              class="level-btn"
+              [class.active]="newSkill().level === level"
+              (click)="updateNewSkillField('level', level)">
+              {{ level }}
+            </button>
+          }
+        </div>
+        <small class="level-help">1 = Beginner, 5 = Expert</small>
+      </div>
+
+      <button 
+        type="button" 
+        (click)="addSkill()" 
+        class="add-btn"
+        [disabled]="!newSkill().name.trim()">
+        ➕ Add Skill
+      </button>
+    </div>
+  </div>
+
+  <!-- Skills List -->
+  <div class="skills-section">
+    @if (skills().length === 0) {
+      <div class="empty-state">
+        <p>No skills added yet. Add your first skill above!</p>
+      </div>
+    } @else {
+      @for (category of getAllCategories(); track category) {
+        <div class="skill-category">
+          <h4 class="category-title">
+            @switch (category) {
+              @case ('Technical') { 💻 Technical Skills }
+              @case ('Soft') { 🧠 Soft Skills }
+              @case ('Language') { 🌐 Languages }
+              @case ('Tool') { 🛠️ Tools }
+            }
+          </h4>
+          
+          <div class="skills-grid">
+            @for (skill of getSkillsByCategory(category); track $index; let i = $index) {
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">{{ skill.name }}</span>
+                  <div class="skill-level-display">
+                    @for (star of [1,2,3,4,5]; track star) {
+                      <button 
+                        type="button"
+                        class="star-btn"
+                        [class.filled]="star <= skill.level"
+                        (click)="updateSkillLevel(skills().indexOf(skill), star)">
+                        ⭐
+                      </button>
+                    }
+                  </div>
+                </div>
+                <button 
+                  type="button"
+                  (click)="removeSkill(skills().indexOf(skill))" 
+                  class="remove-btn"
+                  title="Remove skill">
+                  ❌
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    }
+  </div>
+</div>

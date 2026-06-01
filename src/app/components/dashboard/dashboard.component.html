@@ -1,0 +1,70 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <div class="header-content">
+      <h1>Portfolio Dashboard</h1>
+      @if (currentUser()) {
+        <div class="user-info">
+          <span class="welcome-text">Welcome, {{ currentUser()?.name }}!</span>
+          <button class="logout-btn" (click)="logout()">Logout</button>
+        </div>
+      }
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="dashboard-grid">
+      <!-- Portfolio Card -->
+      <div class="dashboard-card">
+        <div class="card-icon">📄</div>
+        <h3>My Portfolio</h3>
+        <p>Create and edit your professional portfolio</p>
+        <a routerLink="/portfolio-editor" class="card-action">Edit Portfolio</a>
+      </div>
+
+      <!-- Preview Card -->
+      <div class="dashboard-card">
+        <div class="card-icon">👁️</div>
+        <h3>Preview</h3>
+        <p>See how your portfolio looks to visitors</p>
+        <a routerLink="/preview" class="card-action">View Preview</a>
+      </div>
+
+      <!-- Share Card -->
+      <div class="dashboard-card">
+        <div class="card-icon">🔗</div>
+        <h3>Share Portfolio</h3>
+        <p>Generate shareable links for your portfolio</p>
+        <a routerLink="/sharing" class="card-action">Manage Sharing</a>
+      </div>
+
+      <!-- Settings Card -->
+      <div class="dashboard-card">
+        <div class="card-icon">⚙️</div>
+        <h3>Settings</h3>
+        <p>Customize themes and preferences</p>
+        <a routerLink="/settings" class="card-action">Open Settings</a>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <section class="recent-activity">
+      <h2>Recent Activity</h2>
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="activity-icon">✏️</div>
+          <div class="activity-content">
+            <p><strong>Portfolio Updated</strong></p>
+            <span class="activity-time">Last updated: {{ getCurrentDate() }}</span>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon">👤</div>
+          <div class="activity-content">
+            <p><strong>Account Created</strong></p>
+            <span class="activity-time">{{ currentUser()?.createdAt | date:'short' }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

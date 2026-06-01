@@ -1,0 +1,135 @@
+<div class="form-container">
+  <h2>Projects</h2>
+  <p class="form-description">Showcase your best work and projects that demonstrate your skills.</p>
+
+  <div class="projects-list">
+    @if (projects().length === 0) {
+      <div class="empty-state">
+        <p>No projects added yet. Click "Add Project" to showcase your work!</p>
+      </div>
+    } @else {
+      @for (project of projects(); track project.id; let i = $index) {
+        <div class="project-card" [class.featured]="project.featured">
+          <div class="project-header">
+            <div>
+              <h4>{{ project.name }} @if (project.featured) { <span class="featured-badge">⭐ Featured</span> }</h4>
+              <p class="description">{{ project.description }}</p>
+              @if (project.technologies.length > 0) {
+                <div class="technologies">
+                  @for (tech of project.technologies; track $index) {
+                    <span class="tech-tag">{{ tech }}</span>
+                  }
+                </div>
+              }
+            </div>
+            <div class="project-actions">
+              <button (click)="editProject(i)" class="edit-btn">✏️ Edit</button>
+              <button (click)="deleteProject(i)" class="delete-btn">🗑️ Delete</button>
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  @if (!isEditing()) {
+    <button (click)="addProject()" class="add-btn">
+      ➕ Add Project
+    </button>
+  }
+
+  @if (isEditing()) {
+    <div class="edit-form">
+      <h3>{{ editingIndex() === -1 ? 'Add New Project' : 'Edit Project' }}</h3>
+      
+      <form (ngSubmit)="saveProject()" class="project-form">
+        <div class="form-group">
+          <label for="name">Project Name *</label>
+          <input 
+            type="text" 
+            id="name"
+            [value]="currentProject().name"
+            (input)="updateField('name', $any($event.target).value)"
+            placeholder="e.g., E-commerce Website"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description *</label>
+          <textarea 
+            id="description"
+            [value]="currentProject().description"
+            (input)="updateField('description', $any($event.target).value)"
+            placeholder="Describe what the project does, the problem it solves..."
+            rows="3"
+            required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="liveUrl">Live Demo URL</label>
+            <input 
+              type="url" 
+              id="liveUrl"
+              [value]="currentProject().liveUrl"
+              (input)="updateField('liveUrl', $any($event.target).value)"
+              placeholder="https://your-project.com">
+          </div>
+
+          <div class="form-group">
+            <label for="githubUrl">GitHub Repository</label>
+            <input 
+              type="url" 
+              id="githubUrl"
+              [value]="currentProject().githubUrl"
+              (input)="updateField('githubUrl', $any($event.target).value)"
+              placeholder="https://github.com/username/repo">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="imageUrl">Project Image URL</label>
+          <input 
+            type="url" 
+            id="imageUrl"
+            [value]="currentProject().imageUrl"
+            (input)="updateField('imageUrl', $any($event.target).value)"
+            placeholder="https://example.com/project-screenshot.jpg">
+          <small class="field-help">Optional: Add a screenshot or logo of your project</small>
+        </div>
+
+        <div class="form-group">
+          <label for="technologies">Technologies Used *</label>
+          <input 
+            type="text" 
+            id="technologies"
+            [value]="currentProject().technologies.join(', ')"
+            (input)="updateTechnologies($any($event.target).value)"
+            placeholder="React, Node.js, MongoDB (comma-separated)"
+            required>
+          <small class="field-help">Separate technologies with commas</small>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input 
+              type="checkbox" 
+              [checked]="currentProject().featured"
+              (change)="updateField('featured', $any($event.target).checked)">
+            Mark as featured project
+          </label>
+          <small class="field-help">Featured projects will be highlighted prominently</small>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" (click)="cancelEdit()" class="cancel-btn">
+            Cancel
+          </button>
+          <button type="submit" class="save-btn">
+            💾 Save Project
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+</div>

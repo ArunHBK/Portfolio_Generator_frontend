@@ -1,0 +1,87 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Welcome Back</h1>
+      <p>Sign in to your Portfolio Generator account</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="auth-form">
+      <!-- Error Messages -->
+      @if (errors().length > 0) {
+        <div class="error-container">
+          @for (error of errors(); track $index) {
+            <div class="error-message">{{ error }}</div>
+          }
+        </div>
+      }
+
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          [value]="loginData().email"
+          (input)="updateField('email', $any($event.target).value)"
+          placeholder="Enter your email"
+          required
+          autocomplete="email"
+          [disabled]="isSubmitting()">
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-input-group">
+          <input
+            [type]="showPassword() ? 'text' : 'password'"
+            id="password"
+            [value]="loginData().password"
+            (input)="updateField('password', $any($event.target).value)"
+            placeholder="Enter your password"
+            required
+            autocomplete="current-password"
+            [disabled]="isSubmitting()">
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="togglePasswordVisibility()"
+            [disabled]="isSubmitting()">
+            @if (showPassword()) {
+              👁️
+            } @else {
+              🙈
+            }
+          </button>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="auth-submit-btn"
+        [disabled]="isSubmitting()">
+        @if (isSubmitting()) {
+          <span class="loading-spinner"></span>
+          Signing In...
+        } @else {
+          Sign In
+        }
+      </button>
+    </form>
+
+    <!-- Footer -->
+    <div class="auth-footer">
+      <p>Don't have an account? 
+        <a routerLink="/signup" class="auth-link">Sign up here</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Background Design -->
+  <div class="auth-background">
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+    <div class="bg-circle bg-circle-3"></div>
+  </div>
+</div>

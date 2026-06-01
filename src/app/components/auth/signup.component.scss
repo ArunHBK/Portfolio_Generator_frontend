@@ -1,0 +1,90 @@
+// Use shared styles from login component
+@use './login.component.scss' as login;
+
+// Signup-specific styles
+.auth-header h1 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.password-hint {
+  color: #6b7280;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+// Adjust form spacing for signup (more fields)
+.auth-form {
+  gap: 1.25rem;
+}
+
+.form-group {
+  margin-bottom: 0.5rem;
+}
+
+// Success state for password validation
+.form-group input.valid {
+  border-color: #10b981;
+}
+
+.form-group input.invalid {
+  border-color: #ef4444;
+}
+
+// Enhanced password strength indicator
+.password-strength {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.strength-bar {
+  height: 4px;
+  flex: 1;
+  background: #e5e7eb;
+  border-radius: 2px;
+  transition: background-color 0.2s ease;
+}
+
+.strength-bar.weak {
+  background: #ef4444;
+}
+
+.strength-bar.medium {
+  background: #f59e0b;
+}
+
+.strength-bar.strong {
+  background: #10b981;
+}
+
+.strength-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+// Different background gradient for signup
+.auth-container {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+// Enhanced card style for signup
+.auth-card {
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+// Responsive adjustments
+@media (max-width: 480px) {
+  .auth-form {
+    gap: 1rem;
+  }
+  
+  .password-hint {
+    font-size: 0.7rem;
+  }
+}
